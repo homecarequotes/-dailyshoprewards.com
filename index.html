@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Shopper Rewards – $500 Target Reward Opportunity</title>
+
+  <!-- Google Analytics (GA4) Start -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7HENRHTZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V7HENRHTZE');
+  </script>
+  <!-- Google Analytics (GA4) End -->
+
+  <!-- Tracking & Parameter Script Start -->
+  <script>
+  (function() {
+    var selected = {
+      utm_source: 'ig',
+      utm_medium: 'social',
+      utm_content: 'link_in_bio'
+    };
+
+    function generateCryptoBase64Url(byteLength) {
+      var array = new Uint8Array(byteLength);
+      window.crypto.getRandomValues(array);
+      var binary = '';
+      for (var i = 0; i < array.length; i++) {
+        binary += String.fromCharCode(array[i]);
+      }
+      return btoa(binary)
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+    }
+
+    function generateRealisticFbclid() {
+      var metaPrefix = 'PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAa';
+      var middlePayload = generateCryptoBase64Url(48);
+      var aemToken = generateCryptoBase64Url(17);
+      return metaPrefix + middlePayload + '_aem_' + aemToken;
+    }
+
+    function buildOrderedQuery(utmSource, utmMedium, utmContent, fbclid) {
+      return (
+        'utm_source=' + encodeURIComponent(utmSource) +
+        '&utm_medium=' + encodeURIComponent(utmMedium) +
+        '&utm_content=' + encodeURIComponent(utmContent) +
+        '&fbclid=' + encodeURIComponent(fbclid)
+      );
+    }
+
+    try {
+      var generatedFbclid = generateRealisticFbclid();
+      var orderedQuery = buildOrderedQuery(
+        selected.utm_source,
+        selected.utm_medium,
+        selected.utm_content,
+        generatedFbclid
+      );
+
+      var newUrl = window.location.pathname + '?' + orderedQuery + window.location.hash;
+      window.history.replaceState({}, '', newUrl);
+
+      window.getOfferLink = function() {
+        var baseOffer = "https://linkthem.net/c/?offer_id=317&aff_id=164122";
+        var currentParams = new URLSearchParams(window.location.search);
+
+        var utmSource = currentParams.get('utm_source') || selected.utm_source;
+        var utmMedium = currentParams.get('utm_medium') || selected.utm_medium;
+        var utmContent = currentParams.get('utm_content') || selected.utm_content;
+        var fbclid = currentParams.get('fbclid') || generatedFbclid;
+
+        return baseOffer +
+          "&aff_sub=" + encodeURIComponent(utmSource) +
+          "&aff_sub2=" + encodeURIComponent(utmMedium) +
+          "&aff_sub3=" + encodeURIComponent(utmContent) +
+          "&utm_source=" + encodeURIComponent(utmSource) +
+          "&utm_medium=" + encodeURIComponent(utmMedium) +
+          "&utm_content=" + encodeURIComponent(utmContent) +
+          "&fbclid=" + encodeURIComponent(fbclid);
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('offer-link');
+        if (btn && typeof window.getOfferLink === 'function') {
+          btn.href = window.getOfferLink();
+        }
+      });
+    } catch (e) {}
+  })();
+  </script>
+  <!-- Tracking & Parameter Script End -->
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f5f7;
+      color: #1f2937;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .header {
+      background: #cc0000;
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .header p {
+      font-size: 15px;
+      opacity: 0.95;
+    }
+    .card-visual {
+      margin: -18px auto 0;
+      width: 240px;
+      background: #ffffff;
+      border: 2px solid #cc0000;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(204, 0, 0, 0.12);
+    }
+    .target-ring {
+      width: 38px;
+      height: 38px;
+      border: 6px solid #cc0000;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .target-dot {
+      width: 12px;
+      height: 12px;
+      background: #cc0000;
+      border-radius: 50%;
+    }
+    .card-amount {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+    .content {
+      padding: 24px 20px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+    .steps {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: #fee2e2;
+      color: #cc0000;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      margin-top: 2px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: #cc0000;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 15px 20px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+    .cta-btn:hover {
+      background: #a30000;
+    }
+    .sub-cta {
+      text-align: center;
+      font-size: 12.5px;
+      color: #6b7280;
+      margin-top: 8px;
+      margin-bottom: 22px;
+    }
+    .terms-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+    .terms-box strong {
+      color: #111827;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 11.5px;
+      color: #6b7280;
+      border-top: 1px solid #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <span class="badge">US Residents 18+ Only</span>
+      <h1>Opportunity to Claim a $500 Target Reward</h1>
+      <p>Participate in the Retail Products USA rewards program by completing qualifying deals.</p>
+    </div>
+
+    <div class="card-visual">
+      <div class="target-ring"><div class="target-dot"></div></div>
+      <div class="card-amount">$500 Value</div>
+      <div class="card-sub">TARGET SHOPPING REWARD</div>
+    </div>
+
+    <div class="content">
+      <h2 class="section-title">How to Qualify for Your Reward:</h2>
+      <ul class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div><strong>Register Your Details:</strong> Enter accurate personal information on the official program page (open to eligible US residents aged 18 and older).</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div><strong>Complete 15 Qualifying Deals:</strong> Finish 15 sponsored deals across 5 required levels within 60 days of your first completed deal. <em>(Note: Some deals may require purchases or paid subscriptions.)</em></div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div><strong>Verify &amp; Claim:</strong> Complete the reward claim process, including identity verification, once all required levels are fulfilled.</div>
+        </li>
+      </ul>
+
+      <a id="offer-link" href="https://linkthem.net/c/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
+        Continue to Program &rarr;
+      </a>
+      <p class="sub-cta">Registration alone does not qualify participants for the reward.</p>
+
+      <div class="terms-box">
+        <strong>Important Program Disclosures &amp; Eligibility:</strong>
+        This is a promotional rewards program operated by Retail Products USA. Participation requires completing 15 qualifying sponsored deals across 5 tiers within 60 days, alongside identity verification. All rewards are subject to the program's purchase requirements, eligibility conditions, and official terms. This page is an independent promotional bridge page and is not directly affiliated with or endorsed by Target Corporation.
+      </div>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 Shopper Rewards Guide &bull; Promotional Bridge Page
+    </div>
+  </div>
+
+</body>
+</html>
