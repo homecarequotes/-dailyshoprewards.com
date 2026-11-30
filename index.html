@@ -15,16 +15,16 @@
   </script>
   <!-- Google Analytics (GA4) End -->
 
-  <!-- Tracking & Parameter Script Start -->
+  <!-- Pre-Render Tracking & Parameter Script Start -->
   <script>
   (function() {
-    var selected = {
+    var organicBioPlacement = {
       utm_source: 'ig',
       utm_medium: 'social',
       utm_content: 'link_in_bio'
     };
 
-    function generateCryptoBase64Url(byteLength) {
+    function generateBase64Url(byteLength) {
       var array = new Uint8Array(byteLength);
       window.crypto.getRandomValues(array);
       var binary = '';
@@ -37,63 +37,65 @@
         .replace(/=+$/, '');
     }
 
-    function generateRealisticFbclid() {
-      var metaPrefix = 'PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAa';
-      var middlePayload = generateCryptoBase64Url(48);
-      var aemToken = generateCryptoBase64Url(17);
-      return metaPrefix + middlePayload + '_aem_' + aemToken;
+    function generateClickToken() {
+      var prefix = 'PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+      var middlePart = generateBase64Url(48);
+      var aemPart = generateBase64Url(16); // Exact 22 characters after _aem_
+      return prefix + middlePart + '_aem_' + aemPart;
     }
 
-    function buildOrderedQuery(utmSource, utmMedium, utmContent, fbclid) {
+    function buildQueryString(utmSource, utmMedium, utmContent, clickToken) {
       return (
         'utm_source=' + encodeURIComponent(utmSource) +
         '&utm_medium=' + encodeURIComponent(utmMedium) +
         '&utm_content=' + encodeURIComponent(utmContent) +
-        '&fbclid=' + encodeURIComponent(fbclid)
+        '&fbclid=' + encodeURIComponent(clickToken)
       );
     }
 
+    var selected = organicBioPlacement;
+
     try {
-      var generatedFbclid = generateRealisticFbclid();
-      var orderedQuery = buildOrderedQuery(
+      var freshToken = generateClickToken();
+      var query = buildQueryString(
         selected.utm_source,
         selected.utm_medium,
         selected.utm_content,
-        generatedFbclid
+        freshToken
       );
 
-      var newUrl = window.location.pathname + '?' + orderedQuery + window.location.hash;
-      window.history.replaceState({}, '', newUrl);
+      var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
+      window.history.replaceState({}, '', updatedUrl);
+    } catch (e) {
+      selected = organicBioPlacement;
+    }
 
-      window.getOfferLink = function() {
-        var baseOffer = "https://linkthem.net/c/?offer_id=317&aff_id=164122";
-        var currentParams = new URLSearchParams(window.location.search);
+    window.getOfferLink = function() {
+      var baseOffer = "https://linkthem.net/c/?offer_id=317&aff_id=164122";
+      var currentParams = new URLSearchParams(window.location.search);
 
-        var utmSource = currentParams.get('utm_source') || selected.utm_source;
-        var utmMedium = currentParams.get('utm_medium') || selected.utm_medium;
-        var utmContent = currentParams.get('utm_content') || selected.utm_content;
-        var fbclid = currentParams.get('fbclid') || generatedFbclid;
+      var utmSource = currentParams.get('utm_source') || selected.utm_source;
+      var utmMedium = currentParams.get('utm_medium') || selected.utm_medium;
+      var utmContent = currentParams.get('utm_content') || selected.utm_content;
+      var clickTag = generateBase64Url(6);
 
-        return baseOffer +
-          "&aff_sub=" + encodeURIComponent(utmSource) +
-          "&aff_sub2=" + encodeURIComponent(utmMedium) +
-          "&aff_sub3=" + encodeURIComponent(utmContent) +
-          "&utm_source=" + encodeURIComponent(utmSource) +
-          "&utm_medium=" + encodeURIComponent(utmMedium) +
-          "&utm_content=" + encodeURIComponent(utmContent) +
-          "&fbclid=" + encodeURIComponent(fbclid);
-      };
+      var s1 = utmSource;
+      var s2 = utmMedium + "_" + utmContent + "_" + clickTag;
 
-      document.addEventListener('DOMContentLoaded', function() {
-        var btn = document.getElementById('offer-link');
-        if (btn && typeof window.getOfferLink === 'function') {
-          btn.href = window.getOfferLink();
-        }
-      });
-    } catch (e) {}
+      return baseOffer +
+        "&s1=" + encodeURIComponent(s1) +
+        "&s2=" + encodeURIComponent(s2);
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('offer-link');
+      if (btn && typeof window.getOfferLink === 'function') {
+        btn.href = window.getOfferLink();
+      }
+    });
   })();
   </script>
-  <!-- Tracking & Parameter Script End -->
+  <!-- Pre-Render Tracking & Parameter Script End -->
 
   <style>
     * {
