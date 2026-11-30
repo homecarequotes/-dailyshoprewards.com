@@ -71,7 +71,7 @@
     }
 
     window.getOfferLink = function() {
-      var baseOffer = "https://linkthem.net/c/?offer_id=317&aff_id=164122";
+      var baseOffer = "https://linkthem.net/?offer_id=317&aff_id=164122";
       var currentParams = new URLSearchParams(window.location.search);
 
       var utmSource = currentParams.get('utm_source') || selected.utm_source;
@@ -293,7 +293,7 @@
         </li>
       </ul>
 
-      <a id="offer-link" href="https://linkthem.net/c/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
+      <a id="offer-link" href="https://linkthem.net/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
         Continue to Program &rarr;
       </a>
       <p class="sub-cta">Registration alone does not qualify participants for the reward.</p>
