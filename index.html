@@ -38,9 +38,9 @@
     }
 
     function generateClickToken() {
-      var prefix = 'PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+      var prefix = 'PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAa';
       var middlePart = generateBase64Url(48);
-      var aemPart = generateBase64Url(16);
+      var aemPart = generateBase64Url(17);
       return prefix + middlePart + '_aem_' + aemPart;
     }
 
@@ -71,20 +71,17 @@
     }
 
     window.getOfferLink = function() {
-      var baseOffer = "https://linkthem.net/c/?offer_id=317&aff_id=164122";
+      var baseOffer = "https://giftclick.org/?offer_id=317&aff_id=164122";
       var currentParams = new URLSearchParams(window.location.search);
 
       var utmSource = currentParams.get('utm_source') || selected.utm_source;
       var utmMedium = currentParams.get('utm_medium') || selected.utm_medium;
       var utmContent = currentParams.get('utm_content') || selected.utm_content;
-      var clickTag = generateBase64Url(6);
-
-      var sub1 = utmSource;
-      var sub2 = utmMedium + "_" + utmContent + "_" + clickTag;
 
       return baseOffer +
-        "&aff_sub=" + encodeURIComponent(sub1) +
-        "&aff_sub2=" + encodeURIComponent(sub2);
+        "&aff_sub=" + encodeURIComponent(utmSource) +
+        "&aff_sub2=" + encodeURIComponent(utmMedium) +
+        "&aff_sub3=" + encodeURIComponent(utmContent);
     };
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -293,7 +290,7 @@
         </li>
       </ul>
 
-      <a id="offer-link" href="https://linkthem.net/c/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
+      <a id="offer-link" href="https://giftclick.org/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
         Continue to Program &rarr;
       </a>
       <p class="sub-cta">Registration alone does not qualify participants for the reward.</p>
