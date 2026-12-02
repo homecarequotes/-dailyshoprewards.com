@@ -5,23 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>US Shopper Rewards – $500 Target Reward Opportunity</title>
 
-  <!-- Google Analytics (GA4) Start -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JK62BX406F"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JK62BX406F');
-  </script>
-  <!-- Google Analytics (GA4) End -->
-
-  <!-- Pre-Render Tracking & Parameter Script Start -->
+  <!-- Pre-Render Tracking & Parameter Script Start (Runs BEFORE GA4 so UTMs are captured) -->
   <script>
   (function() {
     var organicBioPlacement = {
-      utm_source: 'ig',
+      utm_source: 'instagram',
       utm_medium: 'social',
-      utm_content: 'link_in_bio'
+      utm_content: 'link_in_bio',
+      glitchy_source: 'Instagram'
     };
 
     function generateBase64Url(byteLength) {
@@ -44,44 +35,45 @@
       return prefix + middlePart + '_aem_' + aemPart;
     }
 
-    function buildQueryString(utmSource, utmMedium, utmContent, clickToken) {
-      return (
-        'utm_source=' + encodeURIComponent(utmSource) +
-        '&utm_medium=' + encodeURIComponent(utmMedium) +
-        '&utm_content=' + encodeURIComponent(utmContent) +
-        '&fbclid=' + encodeURIComponent(clickToken)
-      );
-    }
-
-    var selected = organicBioPlacement;
+    var currentUrlParams = new URLSearchParams(window.location.search);
+    var utmSource = currentUrlParams.get('utm_source') || organicBioPlacement.utm_source;
+    var utmMedium = currentUrlParams.get('utm_medium') || organicBioPlacement.utm_medium;
+    var utmContent = currentUrlParams.get('utm_content') || organicBioPlacement.utm_content;
+    var fbclid = currentUrlParams.get('fbclid');
 
     try {
-      var freshToken = generateClickToken();
-      var query = buildQueryString(
-        selected.utm_source,
-        selected.utm_medium,
-        selected.utm_content,
-        freshToken
-      );
+      if (!fbclid) {
+        fbclid = generateClickToken();
+      }
 
-      var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
+      currentUrlParams.set('utm_source', utmSource);
+      currentUrlParams.set('utm_medium', utmMedium);
+      currentUrlParams.set('utm_content', utmContent);
+      currentUrlParams.set('fbclid', fbclid);
+
+      var updatedUrl = window.location.pathname + '?' + currentUrlParams.toString() + window.location.hash;
       window.history.replaceState({}, '', updatedUrl);
     } catch (e) {
-      selected = organicBioPlacement;
+      // Fallback silently if history API is restricted
     }
 
     window.getOfferLink = function() {
-      var baseOffer = "https://giftclick.org/?offer_id=317&aff_id=164122";
-      var currentParams = new URLSearchParams(window.location.search);
+      var offerUrl = new URL("https://linkthem.net/aff_c?offer_id=317&aff_id=164122&source=Instagram");
+      var params = new URLSearchParams(window.location.search);
 
-      var utmSource = currentParams.get('utm_source') || selected.utm_source;
-      var utmMedium = currentParams.get('utm_medium') || selected.utm_medium;
-      var utmContent = currentParams.get('utm_content') || selected.utm_content;
+      var finalSource = params.get('utm_source') || organicBioPlacement.utm_source;
+      var finalMedium = params.get('utm_medium') || organicBioPlacement.utm_medium;
+      var finalContent = params.get('utm_content') || organicBioPlacement.utm_content;
 
-      return baseOffer +
-        "&aff_sub=" + encodeURIComponent(utmSource) +
-        "&aff_sub2=" + encodeURIComponent(utmMedium) +
-        "&aff_sub3=" + encodeURIComponent(utmContent);
+      // Glitchy dashboard source parameter (matches your generated link)
+      offerUrl.searchParams.set('source', organicBioPlacement.glitchy_source);
+
+      // Sub-IDs for granular link_in_bio tracking
+      offerUrl.searchParams.set('aff_sub', finalSource);
+      offerUrl.searchParams.set('aff_sub2', finalMedium);
+      offerUrl.searchParams.set('aff_sub3', finalContent);
+
+      return offerUrl.toString();
     };
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -93,6 +85,35 @@
   })();
   </script>
   <!-- Pre-Render Tracking & Parameter Script End -->
+
+  <!-- Google Analytics (GA4) Start -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JK62BX406F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JK62BX406F', {
+      campaign_source: 'instagram',
+      campaign_medium: 'social',
+      campaign_content: 'link_in_bio'
+    });
+
+    function trackOfferClick(linkElement) {
+      var finalUrl = window.getOfferLink();
+      linkElement.href = finalUrl;
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'offer_click', {
+          event_category: 'affiliate_outbound',
+          event_label: 'Target_500_Offer_317',
+          traffic_source: 'Instagram',
+          utm_content: 'link_in_bio',
+          destination_url: finalUrl
+        });
+      }
+    }
+  </script>
+  <!-- Google Analytics (GA4) End -->
 
   <style>
     * {
@@ -290,7 +311,7 @@
         </li>
       </ul>
 
-      <a id="offer-link" href="https://giftclick.org/?offer_id=317&aff_id=164122" class="cta-btn" onclick="this.href=window.getOfferLink();">
+      <a id="offer-link" href="https://linkthem.net/aff_c?offer_id=317&aff_id=164122&source=Instagram" class="cta-btn" onclick="trackOfferClick(this);">
         Continue to Program &rarr;
       </a>
       <p class="sub-cta">Registration alone does not qualify participants for the reward.</p>
