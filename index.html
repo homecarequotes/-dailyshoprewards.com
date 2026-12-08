@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>US Shopper Rewards – $500 Target Reward Opportunity</title>
 
-  <!-- Pre-Render Tracking & Parameter Script Start (Runs BEFORE GA4 so UTMs are captured) -->
+  <!-- Pre-Render Instagram Link-in-Bio Tracking Script Start (Runs BEFORE GA4) -->
   <script>
   (function() {
-    var organicBioPlacement = {
-      utm_source: 'instagram',
+    var bioTrackingConfig = {
+      utm_source: 'ig',
       utm_medium: 'social',
       utm_content: 'link_in_bio',
       glitchy_source: 'Instagram'
     };
+
+    var BASE_OFFER_URL = "https://trksy.org/aff_c?offer_id=317&aff_id=164122&source=Instagram";
 
     function generateBase64Url(byteLength) {
       var array = new Uint8Array(byteLength);
@@ -28,50 +30,56 @@
         .replace(/=+$/, '');
     }
 
-    function generateClickToken() {
-      var prefix = 'PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAa';
-      var middlePart = generateBase64Url(48);
-      var aemPart = generateBase64Url(17);
-      return prefix + middlePart + '_aem_' + aemPart;
+    // Generates a fresh, unique real-format Instagram bio fbclid on EVERY load:
+    // Format: PAb21jc...AB<random_base64url>_aem_<random_base64url>
+    function generateNewRandomFbclid() {
+      var headerPrefix = 'PAb21jcAWFKKhleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+      var randomPayload = generateBase64Url(45);
+      var aemToken = generateBase64Url(18);
+      return headerPrefix + randomPayload + '_aem_' + aemToken;
     }
 
-    var currentUrlParams = new URLSearchParams(window.location.search);
-    var utmSource = currentUrlParams.get('utm_source') || organicBioPlacement.utm_source;
-    var utmMedium = currentUrlParams.get('utm_medium') || organicBioPlacement.utm_medium;
-    var utmContent = currentUrlParams.get('utm_content') || organicBioPlacement.utm_content;
-    var fbclid = currentUrlParams.get('fbclid');
+    var urlParams = new URLSearchParams(window.location.search);
+    var activeSource = urlParams.get('utm_source') || bioTrackingConfig.utm_source;
+    var activeMedium = urlParams.get('utm_medium') || bioTrackingConfig.utm_medium;
+    var activeContent = urlParams.get('utm_content') || bioTrackingConfig.utm_content;
+
+    // Always generate a brand-new random real-format fbclid on every visit/reload
+    var freshFbclid = generateNewRandomFbclid();
 
     try {
-      if (!fbclid) {
-        fbclid = generateClickToken();
-      }
+      urlParams.set('utm_source', activeSource);
+      urlParams.set('utm_medium', activeMedium);
+      urlParams.set('utm_content', activeContent);
+      urlParams.delete('utm_campaign');
+      urlParams.delete('utm_term');
+      urlParams.set('fbclid', freshFbclid);
 
-      currentUrlParams.set('utm_source', utmSource);
-      currentUrlParams.set('utm_medium', utmMedium);
-      currentUrlParams.set('utm_content', utmContent);
-      currentUrlParams.set('fbclid', fbclid);
-
-      var updatedUrl = window.location.pathname + '?' + currentUrlParams.toString() + window.location.hash;
+      var updatedUrl = window.location.pathname + '?' + urlParams.toString() + window.location.hash;
       window.history.replaceState({}, '', updatedUrl);
     } catch (e) {
       // Fallback silently if history API is restricted
     }
 
+    window.currentBioUtms = {
+      utm_source: activeSource,
+      utm_medium: activeMedium,
+      utm_content: activeContent,
+      fbclid: freshFbclid
+    };
+
     window.getOfferLink = function() {
-      var offerUrl = new URL("https://linkthem.net/aff_c?offer_id=317&aff_id=164122&source=Instagram");
-      var params = new URLSearchParams(window.location.search);
+      var offerUrl = new URL(BASE_OFFER_URL);
+      var currentParams = new URLSearchParams(window.location.search);
 
-      var finalSource = params.get('utm_source') || organicBioPlacement.utm_source;
-      var finalMedium = params.get('utm_medium') || organicBioPlacement.utm_medium;
-      var finalContent = params.get('utm_content') || organicBioPlacement.utm_content;
+      var src = currentParams.get('utm_source') || bioTrackingConfig.utm_source;
+      var med = currentParams.get('utm_medium') || bioTrackingConfig.utm_medium;
+      var cnt = currentParams.get('utm_content') || bioTrackingConfig.utm_content;
 
-      // Glitchy dashboard source parameter (matches your generated link)
-      offerUrl.searchParams.set('source', organicBioPlacement.glitchy_source);
-
-      // Sub-IDs for granular link_in_bio tracking
-      offerUrl.searchParams.set('aff_sub', finalSource);
-      offerUrl.searchParams.set('aff_sub2', finalMedium);
-      offerUrl.searchParams.set('aff_sub3', finalContent);
+      offerUrl.searchParams.set('source', bioTrackingConfig.glitchy_source);
+      offerUrl.searchParams.set('aff_sub', src);
+      offerUrl.searchParams.set('aff_sub2', med);
+      offerUrl.searchParams.set('aff_sub3', cnt);
 
       return offerUrl.toString();
     };
@@ -84,7 +92,7 @@
     });
   })();
   </script>
-  <!-- Pre-Render Tracking & Parameter Script End -->
+  <!-- Pre-Render Instagram Link-in-Bio Tracking Script End -->
 
   <!-- Google Analytics (GA4) Start -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JK62BX406F"></script>
@@ -93,9 +101,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-JK62BX406F', {
-      campaign_source: 'instagram',
-      campaign_medium: 'social',
-      campaign_content: 'link_in_bio'
+      campaign_source: (window.currentBioUtms && window.currentBioUtms.utm_source) || 'ig',
+      campaign_medium: (window.currentBioUtms && window.currentBioUtms.utm_medium) || 'social',
+      campaign_content: (window.currentBioUtms && window.currentBioUtms.utm_content) || 'link_in_bio'
     });
 
     function trackOfferClick(linkElement) {
@@ -103,11 +111,14 @@
       linkElement.href = finalUrl;
 
       if (typeof gtag === 'function') {
+        var u = window.currentBioUtms || {};
         gtag('event', 'offer_click', {
           event_category: 'affiliate_outbound',
           event_label: 'Target_500_Offer_317',
           traffic_source: 'Instagram',
-          utm_content: 'link_in_bio',
+          utm_source: u.utm_source || 'ig',
+          utm_medium: u.utm_medium || 'social',
+          utm_content: u.utm_content || 'link_in_bio',
           destination_url: finalUrl
         });
       }
@@ -311,7 +322,7 @@
         </li>
       </ul>
 
-      <a id="offer-link" href="https://linkthem.net/aff_c?offer_id=317&aff_id=164122&source=Instagram" class="cta-btn" onclick="trackOfferClick(this);">
+      <a id="offer-link" href="https://trksy.org/aff_c?offer_id=317&aff_id=164122&source=Instagram" class="cta-btn" onclick="trackOfferClick(this);">
         Continue to Program &rarr;
       </a>
       <p class="sub-cta">Registration alone does not qualify participants for the reward.</p>
