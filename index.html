@@ -30,13 +30,13 @@
         .replace(/=+$/, '');
     }
 
-    // Generates a fresh, unique real-format Instagram bio fbclid on EVERY load:
-    // Format: PAb21jc...AB<random_base64url>_aem_<random_base64url>
+    // Exact real-format Instagram bio fbclid:
+    // Header ends with 'AB' + 64-char base64url payload + '_aem_' + exact 22-char suffix
     function generateNewRandomFbclid() {
-      var headerPrefix = 'PAb21jcAWFKKhleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
-      var randomPayload = generateBase64Url(45);
-      var aemToken = generateBase64Url(18);
-      return headerPrefix + randomPayload + '_aem_' + aemToken;
+      var headerWithAB = 'PAb21jcAWFKKhleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+      var middlePayload = generateBase64Url(48).slice(0, 64);
+      var aemSuffix22 = generateBase64Url(17).slice(0, 22);
+      return headerWithAB + middlePayload + '_aem_' + aemSuffix22;
     }
 
     var urlParams = new URLSearchParams(window.location.search);
@@ -44,7 +44,7 @@
     var activeMedium = urlParams.get('utm_medium') || bioTrackingConfig.utm_medium;
     var activeContent = urlParams.get('utm_content') || bioTrackingConfig.utm_content;
 
-    // Always generate a brand-new random real-format fbclid on every visit/reload
+    // Always generate a fresh random fbclid on every page load/reload
     var freshFbclid = generateNewRandomFbclid();
 
     try {
